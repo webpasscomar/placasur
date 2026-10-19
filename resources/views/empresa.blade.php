@@ -44,7 +44,11 @@
         {{-- <img src="{{ asset('img/empresa/empresa.png') }}" class="w-100" alt=""> --}}
         <div class="ratio ratio-16x9">
           <!--VIDEO ANTERIOR PRIVADO <iframe src="https://www.youtube.com/embed/DGIy4iyT-Uk" frameborder="0" allowfullscreen></iframe> -->
-            <iframe src="https://www.youtube.com/embed/7c0ZCpaOA0M" frameborder="0" allowfullscreen></iframe>
+           <iframe
+              src="https://www.youtube.com/embed/mantgZpcfEA"
+              title="Video institucional"
+              allowfullscreen>
+          </iframe>
         </div>
       </div>
     </div>
