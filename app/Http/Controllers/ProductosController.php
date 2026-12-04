@@ -23,7 +23,7 @@ class ProductosController extends Controller
     public function index()
     {
         $categorias = Categoria::where('categoriaPadre_id', 0)
-            ->Where('estado', 1)
+            ->where('estado', 1)
             ->orderBy('orden', 'asc')
             ->orderBy('categoria', 'asc')
             ->get();
@@ -51,14 +51,19 @@ class ProductosController extends Controller
         $categoriasNivelSuperior = '';
         $categoriasHijas = '';
 
-        $categoriaActual = Categoria::where('slug', $slugCategoria)->firstOrFail();
+        $categoriaActual = Categoria::where('slug', $slugCategoria)
+            ->where('estado', 1)
+            ->firstOrFail();
         // dd($categoriaActual['categoriaPadre_id']);
         // Traigo las categorias para el SIDEBAR
         if ($categoriaActual->categoriaPadre_id !== 0) {
 
-            $categoriaPadre = Categoria::where('id', $categoriaActual->categoriaPadre_id)->firstOrFail();
+            $categoriaPadre = Categoria::where('id', $categoriaActual->categoriaPadre_id)
+                ->where('estado', 1)
+                ->firstOrFail();
             // dd($categoriaPadre);
             $categoriasNivelSuperior = Categoria::where('categoriaPadre_id', $categoriaPadre->id)
+                ->where('estado', 1)
                 ->orderBy('orden', 'asc')
                 ->orderBy('categoria', 'asc')
                 ->get();
@@ -77,6 +82,7 @@ class ProductosController extends Controller
             // dd('Muestro categorias');
             foreach ($categoriasHijas as $categoriaHija) {
                 $subcategorias = Categoria::where('categoriaPadre_id', $categoriaHija->id)
+                    ->where('estado', 1)
                     ->orderBy('orden', 'asc')
                     ->orderBy('categoria', 'asc')
                     ->pluck('categoria');
